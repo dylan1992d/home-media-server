@@ -1,6 +1,14 @@
-*.env
+# Exclude local environment with sensitive data
+.env.local
+*.env.local
+
+# Keep template .env for others to use
+# .env is safe to commit (uses relative paths, no secrets)
+
+# Keep our override file (no secrets, just configuration)
+# docker-compose.override.yml is safe to commit
+
 .idea
-docker-compose.override.yml
 /homepage/logs
 /homepage/*.yaml
 /homepage/*.css
@@ -23,3 +31,11 @@ docker-compose.override.yml
 /cleanuparr/*
 !/cleanuparr/blacklist.json
 !/cleanuparr/logs/.gitkeep
+
+# Data folder (media files and downloads)
+/data/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini

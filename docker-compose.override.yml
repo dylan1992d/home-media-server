@@ -1,0 +1,60 @@
+services:
+  # Override qBittorrent to run without VPN
+  qbittorrent:
+    network_mode: bridge  # Override to use normal bridge network
+    depends_on: []        # Remove VPN dependency
+    ports:
+      - "8080:8080"       # WebUI
+      - "6881:6881"       # Bittorrent TCP
+      - "6881:6881/udp"   # Bittorrent UDP
+    labels:
+      - traefik.enable=false  # Disable Traefik for qBittorrent
+
+  # Provide minimal VPN stub - just keeps container alive
+  vpn:
+    image: alpine:latest
+    container_name: vpn
+    command: sh -c "echo 'VPN disabled - using direct connection' && sleep infinity"
+    restart: "no"
+    healthcheck:
+      test: ["CMD", "true"]
+      interval: 1m
+    cap_add: []
+    environment: []
+    volumes: []
+
+  # Add direct port access to media services
+  jellyfin:
+    ports:
+      - "8096:8096"
+    labels:
+      - traefik.enable=false
+
+  sonarr:
+    ports:
+      - "8989:8989"
+    labels:
+      - traefik.enable=false
+
+  radarr:
+    ports:
+      - "7878:7878"
+    labels:
+      - traefik.enable=false
+
+  prowlarr:
+    ports:
+      - "9696:9696"
+    labels:
+      - traefik.enable=false
+
+  jellyseerr:
+    ports:
+      - "5055:5055"
+    labels:
+      - traefik.enable=false
+
+  # Disable Traefik
+  traefik:
+    profiles:
+      - traefik-disabled
